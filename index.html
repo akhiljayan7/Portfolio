@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Akhil Thattaruparambil Jayan — Museologist &amp; Heritage Researcher</title>
+  <meta
+    name="description"
+    content="Interactive commuter-train portfolio of Akhil Thattaruparambil Jayan — Museologist, Archaeological & Heritage Researcher, Exhibition Lead, and Art Conservation Practitioner."
+  />
+  <meta name="theme-color" content="#1f241f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#cv-open-trigger">Skip train ride &amp; open full CV</a>
+
+  <!-- Initial Boarding Wireframe Gate (inspired by yukiasakura.com loading screen) -->
+  <div id="boarding-gate" class="boarding-gate" role="dialog" aria-modal="true" aria-labelledby="boarding-title">
+    <div class="boarding-wireframe" aria-hidden="true">
+      <svg viewBox="0 0 1200 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer cabin frame -->
+        <rect x="40" y="30" width="1120" height="760" rx="8" stroke="#06ff31" stroke-width="2" stroke-opacity="0.45" />
+        <!-- Side doors -->
+        <rect x="65" y="170" width="105" height="530" rx="4" stroke="#06ff31" stroke-width="1.5" stroke-opacity="0.5" />
+        <rect x="85" y="210" width="65" height="235" rx="14" stroke="#06ff31" stroke-width="1.5" stroke-opacity="0.7" />
+        <rect x="1030" y="170" width="105" height="530" rx="4" stroke="#06ff31" stroke-width="1.5" stroke-opacity="0.5" />
+        <rect x="1050" y="210" width="65" height="235" rx="14" stroke="#06ff31" stroke-width="1.5" stroke-opacity="0.7" />
+        <!-- Overhead route map & posters -->
+        <rect x="195" y="75" width="145" height="68" rx="3" stroke="#06ff31" stroke-width="1.5" stroke-opacity="0.55" />
+        <rect x="425" y="65" width="350" height="84" rx="4" stroke="#06ff31" stroke-width="2" stroke-opacity="0.8" />
+        <line x1="460" y1="112" x2="740" y2="112" stroke="#06ff31" stroke-width="2" stroke-opacity="0.75" />
+        <rect x="860" y="75" width="145" height="68" rx="3" stroke="#06ff31" stroke-width="1.5" stroke-opacity="0.55" />
+        <!-- LED strip -->
+        <rect x="385" y="178" width="430" height="32" rx="6" stroke="#06ff31" stroke-width="2" />
+        <!-- Main center window -->
+        <rect class="wireframe-window" x="305" y="265" width="590" height="310" rx="22" stroke="#06ff31" stroke-width="2.5" />
+        <!-- Handrails & luggage rack -->
+        <path d="M235 235 H965" stroke="#06ff31" stroke-width="2" stroke-opacity="0.7" />
+        <path d="M235 235 L205 560 C200 590 220 615 245 618" stroke="#06ff31" stroke-width="2" stroke-opacity="0.7" />
+        <path d="M965 235 L995 560 C1000 590 980 615 955 618" stroke="#06ff31" stroke-width="2" stroke-opacity="0.7" />
+        <!-- 5-cushion bench seat -->
+        <rect x="265" y="595" width="670" height="125" rx="14" stroke="#06ff31" stroke-width="2" stroke-opacity="0.8" />
+        <line x1="399" y1="595" x2="399" y2="720" stroke="#06ff31" stroke-width="1.5" stroke-opacity="0.55" />
+        <line x1="533" y1="595" x2="533" y2="720" stroke="#06ff31" stroke-width="1.5" stroke-opacity="0.55" />
+        <line x1="667" y1="595" x2="667" y2="720" stroke="#06ff31" stroke-width="1.5" stroke-opacity="0.55" />
+        <line x1="801" y1="595" x2="801" y2="720" stroke="#06ff31" stroke-width="1.5" stroke-opacity="0.55" />
+      </svg>
+    </div>
+
+    <div class="boarding-center">
+      <p class="boarding-line-tag">AKHIL THATTARUPARAMBIL JAYAN</p>
+      <h1 id="boarding-title" class="boarding-name">AKHIL THATTARUPARAMBIL JAYAN</h1>
+      <p class="boarding-subtitle">Museologist | Archaeological &amp; Heritage Research | Exhibitions &amp; Collections | Conservation</p>
+      <button id="start-ride-btn" class="start-ride-btn" type="button">
+        <span>Start ride</span>
+      </button>
+      <p class="boarding-hint">Interactive train journey through CV, exhibitions &amp; fieldwork</p>
+    </div>
+  </div>
+
+  <!-- Main Scroll Journey Container -->
+  <div id="journey-track" class="journey-track" data-stop="0">
+    <!-- Sticky Full-Viewport Train Cabin Stage -->
+    <main class="cabin-viewport" aria-label="Akhil Heritage Express Interactive Portfolio">
+      <div class="cabin-stage" id="cabin-stage">
+
+        <!-- Exterior Sky + Door Windows Backdrop -->
+        <div class="exterior-backdrop" aria-hidden="true">
+          <div class="sky-gradient" id="sky-gradient"></div>
+          <div class="citylights-layer" id="citylights-layer"></div>
+        </div>
+
+        <!-- Train Interior Layer -->
+        <div class="train-interior">
+          <!-- Subtle film/speckled noise texture overlay -->
+          <div class="grain-overlay" aria-hidden="true"></div>
+
+          <!-- Top Overhead Signage Row -->
+          <header class="overhead-row">
+            <!-- Left Overhead Ad Poster: Uṭuppum Uṭalum -->
+            <button
+              class="overhead-poster poster-left interactive-control"
+              type="button"
+              data-tooltip="Exhibition Lead: Uṭuppum Uṭalum"
+              data-stop-jump="4"
+              aria-label="Inspect Uṭuppum Uṭalum Exhibition Lead project"
+            >
+              <span class="poster-kicker">EXHIBITION · SSUS KALADY</span>
+              <span class="poster-title">UṬUPPUM<br />UṬALUM</span>
+              <span class="poster-sub">Dressed-Up Bodies in Kerala</span>
+            </button>
+
+            <!-- Conservation Badge (No-Flash / Care) -->
+            <div
+              class="overhead-badge badge-care interactive-control"
+              tabindex="0"
+              role="note"
+              data-tooltip="Preventive Conservation · Handle with Care"
+              aria-label="Preventive Conservation Care"
+            >
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="17" fill="#181c17" stroke="#9ea49b" stroke-width="2" />
+                <path d="M12 24h16l-2-8h-3l-1.5-2h-3L17 16h-3l-2 8z" fill="#c8cdc4" />
+                <circle cx="20" cy="20" r="3" fill="#181c17" />
+                <line x1="8" y1="8" x2="32" y2="32" stroke="#cf3629" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <!-- Center Route Map: Akhil Line -->
+            <nav class="route-map" aria-label="Train route stops">
+              <div class="route-map-head">
+                <div class="route-line-badge">
+                  <span class="line-circle">A</span>
+                  <span class="line-title">
+                    <strong>AKHIL LINE</strong>
+                    <small>Museology &amp; Heritage</small>
+                  </span>
+                </div>
+                <div class="route-current">
+                  <span class="route-current-label">Stop <span id="route-stop-num">1</span>/6</span>
+                  <span class="route-current-name" id="route-stop-name">Thrissur · Profile</span>
+                </div>
+              </div>
+              <ol class="route-stations" id="route-stations">
+                <li>
+                  <button type="button" class="station-dot is-active" data-stop-jump="0" aria-current="step">
+                    <span class="dot"></span>
+                    <span class="station-label">Thrissur<small>Profile</small></span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="station-dot" data-stop-jump="1">
+                    <span class="dot"></span>
+                    <span class="station-label">Pattanam<small>PAMA</small></span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="station-dot" data-stop-jump="2">
+                    <span class="dot"></span>
+                    <span class="station-label">Vazhachal<small>Museum</small></span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="station-dot" data-stop-jump="3">
+                    <span class="dot"></span>
+                    <span class="station-label">Bengaluru<small>Care</small></span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="station-dot" data-stop-jump="4">
+                    <span class="dot"></span>
+                    <span class="station-label">Kalady<small>Exhibits</small></span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="station-dot" data-stop-jump="5">
+                    <span class="dot"></span>
+                    <span class="station-label">Dubai<small>ICOM</small></span>
+                  </button>
+                </li>
+              </ol>
+            </nav>
+
+            <!-- Right Overhead Badge: ICOM -->
+            <button
+              class="overhead-badge badge-icom interactive-control"
+              type="button"
+              data-tooltip="ICOM Member · 27th Conference Dubai"
+              data-stop-jump="5"
+              aria-label="Inspect ICOM Membership and Dubai Conference"
+            >
+              <span class="icom-mark">ICOM</span>
+              <span class="icom-sub">MEMBER</span>
+            </button>
+
+            <!-- Right Overhead Ad Poster: Vazhachal Forest Museum -->
+            <button
+              class="overhead-poster poster-right interactive-control"
+              type="button"
+              data-tooltip="Vazhachal Forest Museum · 20-Ch DPR"
+              data-stop-jump="2"
+              aria-label="Inspect Vazhachal Forest Museum project"
+            >
+              <span class="poster-kicker">ONGOING · THRISSUR DISTRICT</span>
+              <span class="poster-title">VAZHACHAL<br />MUSEUM</span>
+              <span class="poster-sub">Forest Museum &amp; Interpretation Centre</span>
+            </button>
+          </header>
+
+          <!-- LED Dot-Matrix Ticker Display -->
+          <div class="led-housing" role="region" aria-label="Live station ticker">
+            <div class="led-viewport">
+              <div class="led-marquee" id="led-marquee">
+                <span class="led-text" id="led-text-primary">
+                  AKHIL THATTARUPARAMBIL JAYAN — Museologist | Archaeological &amp; Heritage Research | Exhibitions &amp; Collections | Conservation — Thrissur, Kerala, India
+                </span>
+                <span class="led-text" id="led-text-clone" aria-hidden="true">
+                  AKHIL THATTARUPARAMBIL JAYAN — Museologist | Archaeological &amp; Heritage Research | Exhibitions &amp; Collections | Conservation — Thrissur, Kerala, India
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle Cabin Grid: Left Door + Left Wall + Center Window + Right Wall + Right Door -->
+          <div class="cabin-body">
+            <!-- Left Side Doors -->
+            <div class="side-doors side-doors-left" aria-hidden="true">
+              <div class="door-panel door-outer">
+                <div class="door-window"><div class="door-sky"></div></div>
+              </div>
+              <div class="door-panel door-inner">
+                <div class="door-window">
+                  <div class="door-sky"></div>
+                  <div class="door-sticker sticker-qr">
+                    <span>ICOM</span>
+                    <small>MEASA 2025</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Left Wall Controls -->
+            <aside class="wall-panel wall-left" aria-label="Profile and contact controls">
+              <button
+                id="cv-open-trigger"
+                class="exit-sign interactive-control"
+                type="button"
+                data-tooltip="Open Full CV"
+                aria-label="Open Full Curriculum Vitae"
+              >
+                <span class="exit-arrow">➜</span>
+                <span class="exit-label">CV</span>
+              </button>
+
+              <!-- Akhil Portrait / Curatorial Poster -->
+              <button
+                class="wall-portrait-poster interactive-control"
+                type="button"
+                data-tooltip="Inspect Profile & Skills"
+                data-open-cv="overview"
+                aria-label="Open Akhil T. Jayan Profile Summary"
+              >
+                <span class="portrait-badge">MA #6</span>
+                <img
+                  id="profile-photo"
+                  class="portrait-photo"
+                  src="photo.jpg"
+                  alt="Akhil Thattaruparambil Jayan"
+                  hidden
+                />
+                <svg id="portrait-fallback" class="portrait-silhouette" viewBox="0 0 64 64" aria-hidden="true">
+                  <rect width="64" height="64" fill="#2d342b" />
+                  <circle cx="32" cy="24" r="11" fill="#a8b2a1" />
+                  <path d="M14 58c2-12 9-18 18-18s16 6 18 18H14z" fill="#7c8776" />
+                  <path d="M21 20c2-7 8-10 12-10 6 0 10 4 10 11-2-3-6-4-11-4-5 0-8 1-11 3z" fill="#171b16" />
+                </svg>
+                <span class="portrait-caption">AKHIL T.J.</span>
+                <span class="portrait-role">MUSEOLOGIST</span>
+              </button>
+
+              <!-- Social / Contact Square Buttons -->
+              <div class="social-rack">
+                <a
+                  class="wall-btn interactive-control"
+                  href="https://www.linkedin.com/in/akhiltjmuseologist"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-tooltip="LinkedIn"
+                  aria-label="LinkedIn Profile"
+                >
+                  in
+                </a>
+                <button
+                  id="copy-email-btn"
+                  class="wall-btn interactive-control"
+                  type="button"
+                  data-tooltip="Copy email"
+                  aria-label="Copy email address akhiltj03@gmail.com"
+                >
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <rect x="2" y="4" width="16" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M3 5l7 6 7-6" fill="none" stroke="currentColor" stroke-width="1.8" />
+                  </svg>
+                </button>
+                <a
+                  class="wall-btn interactive-control"
+                  href="tel:+918921001494"
+                  data-tooltip="Call +91 8921001494"
+                  aria-label="Call +91 8921001494"
+                >
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path
+                      d="M4.5 3.5h3l1.5 4-2 1.5a11 11 0 004 4l1.5-2 4 1.5v3a1.5 1.5 0 01-1.5 1.5C8.5 17 3 11.5 3 5a1.5 1.5 0 011.5-1.5z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </aside>
+
+            <!-- Center Window + Handrail + Bench Seat Stack -->
+            <div class="center-column">
+              <!-- Overhead Luggage Rack & Curved Handrails -->
+              <div class="handrail-assembly" aria-hidden="true">
+                <svg viewBox="0 0 820 440" preserveAspectRatio="none">
+                  <!-- Upper rack bars -->
+                  <line x1="72" y1="16" x2="748" y2="16" stroke="#11160f" stroke-width="6" />
+                  <line x1="72" y1="16" x2="748" y2="16" stroke="#4d6041" stroke-width="2.5" />
+                  <line x1="86" y1="26" x2="734" y2="26" stroke="#11160f" stroke-width="4" />
+                  <!-- Rack vertical struts -->
+                  <path d="M225 4v26M410 4v26M595 4v26" stroke="#11160f" stroke-width="6" />
+                  <path d="M225 4v26M410 4v26M595 4v26" stroke="#4d6041" stroke-width="2" />
+                  <!-- Left & Right descending curved grab poles -->
+                  <path d="M74 16 L36 320 C31 368 48 398 95 406" fill="none" stroke="#11160f" stroke-width="11" stroke-linecap="round" />
+                  <path d="M74 16 L36 320 C31 368 48 398 95 406" fill="none" stroke="#5c734e" stroke-width="5" stroke-linecap="round" />
+                  <path d="M746 16 L784 320 C789 368 772 398 725 406" fill="none" stroke="#11160f" stroke-width="11" stroke-linecap="round" />
+                  <path d="M746 16 L784 320 C789 368 772 398 725 406" fill="none" stroke="#5c734e" stroke-width="5" stroke-linecap="round" />
+                </svg>
+              </div>
+
+              <!-- Center Window Cutout -->
+              <section class="main-window" aria-label="Scenic exhibition window">
+                <!-- Window sky + horizon silhouettes + active diorama scene -->
+                <div class="window-sky" id="window-sky"></div>
+                <div class="window-parallax-far" id="window-parallax-far" aria-hidden="true"></div>
+                <div class="window-citylights" id="window-citylights" aria-hidden="true"></div>
+                <div class="window-scene-stage" id="window-scene-stage"></div>
+
+                <!-- Window Glass Reflection -->
+                <div class="window-glass-sheen" aria-hidden="true"></div>
+
+                <!-- Clean Stop Placard Overlay (readable CV summary per stop) -->
+                <article class="stop-placard" id="stop-placard" aria-live="polite">
+                  <div class="placard-top">
+                    <span class="placard-badge" id="placard-badge">STOP 01 / 06</span>
+                    <span class="placard-dates" id="placard-dates">MA Museology (6th position) · Grade A-</span>
+                  </div>
+                  <h2 class="placard-title" id="placard-title">Akhil Thattaruparambil Jayan</h2>
+                  <p class="placard-summary" id="placard-summary">
+                    Museologist and heritage researcher with an MA in Museology (6th position) and Individual Member of the International Council of Museums (ICOM).
+                  </p>
+                  <div class="placard-actions">
+                    <button id="inspect-stop-btn" class="placard-btn" type="button">Inspect details</button>
+                    <button id="prev-stop-btn" class="placard-nav-btn" type="button" aria-label="Previous stop">←</button>
+                    <button id="next-stop-btn" class="placard-nav-btn" type="button" aria-label="Next stop">→</button>
+                  </div>
+                </article>
+              </section>
+
+              <!-- 5-Cushion Olive-Green Commuter Bench Seat -->
+              <div class="bench-seat" aria-hidden="true">
+                <div class="seat-shadow-cast" id="seat-shadow-cast"></div>
+                <svg viewBox="0 0 800 185" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="cushionGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#87a472" />
+                      <stop offset="38%" stop-color="#5d764c" />
+                      <stop offset="72%" stop-color="#314029" />
+                      <stop offset="86%" stop-color="#6c8759" />
+                      <stop offset="100%" stop-color="#2c3825" />
+                    </linearGradient>
+                    <linearGradient id="armGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#769163" />
+                      <stop offset="55%" stop-color="#3c4d33" />
+                      <stop offset="100%" stop-color="#192116" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Base shadow -->
+                  <rect x="65" y="162" width="670" height="16" rx="4" fill="#0b0e09" />
+                  <!-- 5 Seat Cushions -->
+                  <g stroke="#0e130c" stroke-width="3">
+                    <rect x="78" y="48" width="128" height="118" rx="14" fill="url(#cushionGrad)" />
+                    <rect x="206" y="48" width="128" height="118" rx="14" fill="url(#cushionGrad)" />
+                    <rect x="334" y="48" width="128" height="118" rx="14" fill="url(#cushionGrad)" />
+                    <rect x="462" y="48" width="128" height="118" rx="14" fill="url(#cushionGrad)" />
+                    <rect x="590" y="48" width="128" height="118" rx="14" fill="url(#cushionGrad)" />
+                  </g>
+                  <!-- Seat horizontal fold crease -->
+                  <path d="M82 128 H714" stroke="#141b11" stroke-width="4" opacity="0.8" />
+                  <!-- Left & Right Sculpted Armrests -->
+                  <path d="M34 158 C24 95 42 28 74 12 C90 4 98 20 96 64 L92 162 Z" fill="url(#armGrad)" stroke="#0e130c" stroke-width="3.5" />
+                  <path d="M46 146 C42 102 54 46 74 28 C82 22 86 38 84 68 L80 148 Z" fill="#182015" opacity="0.65" />
+                  <path d="M766 158 C776 95 758 28 726 12 C710 4 702 20 704 64 L708 162 Z" fill="url(#armGrad)" stroke="#0e130c" stroke-width="3.5" />
+                  <path d="M754 146 C758 102 746 46 726 28 C718 22 714 38 716 68 L720 148 Z" fill="#182015" opacity="0.65" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Right Wall Controls -->
+            <aside class="wall-panel wall-right" aria-label="Cabin audio and conservation care stickers">
+              <!-- Sound Switch Panel -->
+              <button
+                id="sound-toggle-btn"
+                class="sound-panel interactive-control"
+                type="button"
+                aria-pressed="false"
+                data-tooltip="Play ambient train audio"
+                aria-label="Toggle ambient train sound"
+              >
+                <span class="sound-speaker-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20">
+                    <path d="M3 8h3.5L11 4v12l-4.5-4H3V8z" fill="currentColor" />
+                    <path d="M14 7a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span class="sound-led" id="sound-led"></span>
+                <span class="sound-grille" aria-hidden="true"></span>
+              </button>
+
+              <!-- Conservation Materials Sticker -->
+              <button
+                class="care-sticker interactive-control"
+                type="button"
+                data-tooltip="Conservation & Skills"
+                data-open-cv="overview"
+                aria-label="Inspect Conservation Materials and Key Skills"
+              >
+                <span class="care-sticker-top">
+                  <span class="care-tag">CARE</span>
+                  <small>5 Disciplines</small>
+                </span>
+                <span class="care-icons" aria-hidden="true">
+                  <span>🖼</span><span>📜</span><span>🧵</span><span>🏺</span><span>🦴</span>
+                </span>
+              </button>
+            </aside>
+
+            <!-- Right Side Doors -->
+            <div class="side-doors side-doors-right" aria-hidden="true">
+              <div class="door-panel door-inner">
+                <div class="door-window">
+                  <div class="door-sky"></div>
+                  <div class="door-sticker sticker-caution">
+                    <span>AKHIL</span>
+                    <small>LINE</small>
+                  </div>
+                </div>
+              </div>
+              <div class="door-panel door-outer">
+                <div class="door-window"><div class="door-sky"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Train Floor -->
+          <div class="cabin-floor" aria-hidden="true"></div>
+        </div>
+
+        <!-- Subtle Scroll Progress Rail -->
+        <div class="scroll-progress-bar" aria-hidden="true">
+          <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Bottom Action Bar (<= 639px, matching reference mobile behavior) -->
+      <nav class="mobile-action-bar" aria-label="Quick actions">
+        <button id="mobile-sound-btn" class="mobile-bar-btn" type="button" aria-pressed="false" aria-label="Toggle sound">
+          <span class="mobile-led" id="mobile-led"></span>
+          <span>Audio</span>
+        </button>
+        <a
+          class="mobile-bar-btn"
+          href="https://www.linkedin.com/in/akhiltjmuseologist"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+        <button id="mobile-email-btn" class="mobile-bar-btn" type="button">Email</button>
+        <button id="mobile-cv-btn" class="mobile-bar-btn is-accent" type="button">Full CV</button>
+      </nav>
+    </main>
+
+    <!-- Scroll Sentinel Steps (drive smooth progress across the 6 stops) -->
+    <div class="scroll-chapters" aria-hidden="true">
+      <div class="chapter-marker" data-stop="0"></div>
+      <div class="chapter-marker" data-stop="1"></div>
+      <div class="chapter-marker" data-stop="2"></div>
+      <div class="chapter-marker" data-stop="3"></div>
+      <div class="chapter-marker" data-stop="4"></div>
+      <div class="chapter-marker" data-stop="5"></div>
+    </div>
+  </div>
+
+  <!-- Custom Pixel Cursor Tooltip / Toast -->
+  <div id="pixel-tooltip" class="pixel-tooltip" role="status" aria-live="polite"></div>
+
+  <!-- Native Accessible Full CV & Stop Details Dialog -->
+  <dialog id="cv-dialog" class="cv-dialog" aria-labelledby="cv-dialog-title">
+    <div class="cv-dialog-shell">
+      <header class="cv-dialog-header">
+        <div class="cv-header-identity">
+          <img class="cv-header-photo" src="photo.jpg" alt="Akhil Thattaruparambil Jayan" />
+          <div>
+            <p class="cv-dialog-kicker">CURRICULUM VITAE · HERITAGE DOSSIER</p>
+            <h2 id="cv-dialog-title">Akhil Thattaruparambil Jayan</h2>
+            <p class="cv-dialog-sub">
+              Museologist | Archaeological &amp; Heritage Research | Exhibitions &amp; Collections | Conservation
+            </p>
+          </div>
+        </div>
+        <button id="cv-close-btn" class="cv-close-btn" type="button" aria-label="Close dossier">✕</button>
+      </header>
+
+      <div class="cv-tabs" role="tablist" aria-label="CV sections">
+        <button class="cv-tab is-active" type="button" role="tab" aria-selected="true" data-tab="overview">Profile &amp; Skills</button>
+        <button class="cv-tab" type="button" role="tab" aria-selected="false" data-tab="education">Education</button>
+        <button class="cv-tab" type="button" role="tab" aria-selected="false" data-tab="experience">Work Experience</button>
+        <button class="cv-tab" type="button" role="tab" aria-selected="false" data-tab="projects">Projects</button>
+        <button class="cv-tab" type="button" role="tab" aria-selected="false" data-tab="memberships">Memberships &amp; Languages</button>
+      </div>
+
+      <div class="cv-dialog-body" id="cv-dialog-body"></div>
+
+      <footer class="cv-dialog-footer">
+        <div class="cv-contact-strip">
+          <span>Thrissur, Kerala, India</span>
+          <a href="tel:+918921001494">+91 8921001494</a>
+          <a href="mailto:akhiltj03@gmail.com">akhiltj03@gmail.com</a>
+          <a href="https://www.linkedin.com/in/akhiltjmuseologist" target="_blank" rel="noopener noreferrer">linkedin.com/in/akhiltjmuseologist</a>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <script defer src="scenes.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
